@@ -359,10 +359,7 @@ void copyPresent(wrapper::Joints* p_target, const wrapper::Joints& source)
 {
   if (p_target)
   {
-    for (int i = 0; i < source.values_size() && i < p_target->values_size(); ++i)
-    {
-      p_target->set_values(i, source.values(i));
-    }
+    p_target->mutable_values()->CopyFrom(source.values());
   }
 }
 
